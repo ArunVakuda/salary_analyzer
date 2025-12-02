@@ -13,17 +13,17 @@ class AnalyzerApplicationTests {
 
 	@Test
     public void testSalaryAnalysis() {
-        Employee mgr = new Employee(1, "A", "M", 75, null);
-        Employee s1 = new Employee(2, "B", "S", 50, 1);
-        Employee s2 = new Employee(3, "C", "S", 50, 1);
+        Employee manager = new Employee(1, "A", "M", 75, null);
+        Employee emp1 = new Employee(2, "B", "S", 50, 1);
+        Employee emp2 = new Employee(3, "C", "S", 50, 1);
 
-        mgr.getDirectReports().add(s1);
-        mgr.getDirectReports().add(s2);
+        manager.addDirectReports(emp1);
+        manager.addDirectReports(emp2);
 
         Map<Integer, Employee> map = Map.of(
-            1, mgr,
-            2, s1,
-            3, s2
+            1, manager,
+            2, emp1,
+            3, emp2
         );
 
         var issues = SalaryAnalysis.analyzeSalaries(map);

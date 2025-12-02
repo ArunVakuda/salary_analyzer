@@ -5,9 +5,6 @@ import java.util.*;
 
 public class CsvReader {
 	
-	private CsvReader() {
-		
-	}
 	
     public static Map<Integer, Employee> readEmployees(String file, String delimiter) throws IOException {
         Map<Integer, Employee> map = new HashMap<>();
@@ -45,8 +42,8 @@ public class CsvReader {
 
         for (Employee e : map.values()) {
             if (e.getManagerId() != null) {
-                Employee mgr = map.get(e.getManagerId());
-                mgr.getDirectReports().add(e);
+                Employee manager = map.get(e.getManagerId());
+                manager.addDirectReports(e);
             }
         }
 

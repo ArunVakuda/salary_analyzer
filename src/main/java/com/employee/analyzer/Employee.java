@@ -1,6 +1,7 @@
 package com.employee.analyzer;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Employee {
@@ -23,6 +24,10 @@ public class Employee {
     public String getName() { return firstName + " " + lastName; }
     public double getSalary() { return salary; }
     public Integer getManagerId() { return managerId; }
-    public List<Employee> getDirectReports() { return directReports; }
+    public List<Employee> getDirectReports() { return Collections.unmodifiableList(directReports); }
+    
+    public void addDirectReports(Employee directReport) {
+    	directReports.add(directReport);
+    }
 }
 

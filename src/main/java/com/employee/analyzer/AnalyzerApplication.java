@@ -7,10 +7,7 @@ import java.util.Map;
 public class AnalyzerApplication {
 
 	public static void main(String[] args) {
-//		if (args.length != 1) {
-//            System.out.println("Usage: java -jar analyzer.jar <employees.csv>");
-//            return;
-//        }
+
 		String localPath = "C:\\Users\\Lenovo\\Downloads\\empcsv1.csv";
 		String path = (args.length > 0 && args[0] != null && !args[0].isEmpty()) ? args[0] : localPath;
 		
